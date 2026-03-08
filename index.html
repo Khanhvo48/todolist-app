@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Todo List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-top">
+      <span class="badge">v2.0.0</span>
+      <span class="badge" id="date-badge"></span>
+    </div>
+    <h1>My <span>Tasks.</span></h1>
+    <p class="subtitle">Stay focused, get things done</p>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="stat-total">0</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-done">0</div>
+      <div class="stat-label">Done</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-left">0</div>
+      <div class="stat-label">Left</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-overdue">0</div>
+      <div class="stat-label">Overdue</div>
+    </div>
+  </div>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </div>
+
+  <!-- ===== FORM THÊM TASK ===== -->
+  <div class="add-form">
+    <!-- Dòng 1: Input text -->
+    <div class="input-row">
+      <div class="input-wrap">
+        <input type="text" id="todo-input" placeholder="Add a new task..." maxlength="100"/>
+      </div>
+      <button class="btn-add" id="btn-add" title="Add task">+</button>
+    </div>
+
+    <!-- Dòng 2: Priority + Deadline -->
+    <div class="meta-row">
+      <!-- Priority selector -->
+      <div class="priority-group">
+        <span class="meta-label">Priority</span>
+        <div class="priority-btns">
+          <button class="priority-btn" data-priority="low">Low</button>
+          <button class="priority-btn active" data-priority="medium">Medium</button>
+          <button class="priority-btn" data-priority="high">High</button>
+        </div>
+      </div>
+
+      <!-- Deadline picker -->
+      <div class="deadline-group">
+        <span class="meta-label">Deadline</span>
+        <input type="date" id="deadline-input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BỘ LỌC ===== -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="active">Active</button>
+    <button class="filter-btn" data-filter="done">Done</button>
+    <button class="filter-btn" data-filter="overdue">Overdue</button>
+  </div>
+
+  <!-- ===== SORT ===== -->
+  <div class="sort-row">
+    <span class="meta-label">Sort by</span>
+    <select id="sort-select">
+      <option value="newest">Newest</option>
+      <option value="priority">Priority</option>
+      <option value="deadline">Deadline</option>
+    </select>
+  </div>
+
+  <!-- ===== DANH SÁCH TODO ===== -->
+  <div class="todo-list" id="todo-list"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <button class="btn-clear" id="btn-clear">Clear completed</button>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
